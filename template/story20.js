@@ -16,6 +16,7 @@
       `<div id="ok">${ic('check-circle')}${G.ok[0]}</div>` +
       `<div id="qq" class="card"><div class="h">${Q.q}</div><div class="o">${Q.opts.map(o => `<span>${ic(o[1])}${o[0]}</span>`).join('')}</div></div>`;
     subsLayout('bubble');
+    if (D.hide3d) $$('#po,#mg,#gr,#ok').forEach(e => { e.style.visibility = 'hidden'; });  // a Blender insert replaces them (s20b)
   }, tl => {
     const P = D.post, G = D.group, Q = D.ask;
     gsap.set(['#po', '#po .c', '#mg', '#bk', '#gr', '#gr .bb', '#gr .uq', '#gr .tg', '#ok', '#qq', '#qq .o span'], { opacity: 0 });
