@@ -319,6 +319,10 @@ Topic plan: the Docs artifact «Сторис Noxio: от новичка до п�
   template hides the HTML cards it replaces when `data.hide3d` is set; render the variant `sNNb` (copy of the episode with
   `id: sNNb`, `hide3d: true`), overlay the PNG sequence with ffmpeg at 60:850, then `story_finish.sh sNNb`. Exits shrink in
   place (`shrink_all`), never fly out of the region (its edge cuts them). ~2–4 s per frame. Done: s20b, s22b, s24b.
+- **Voice subtitles: centred and below the graphics** (Maxim, 2026-12-01). `.sub` sits at left 540 (frame centre) with
+  `xPercent -50`, max-width 800; never offset it sideways. Every card in `#ui` ends at least 10 px above the subtitle
+  (`story_render.mjs preview` prints `SUBTITLE NOT CENTRED` / `SUBTITLE NOT BELOW GRAPHICS` — must print nothing). A Blender
+  insert keeps its objects above y 1280 so they never reach the subtitles at `subTop` ≥ 1300.
 - **Pronunciation** (2026-11-21): the TTS call takes `pronunciationDictionary` from `assets/pronunciation.json` (the
   episode's language), so scripts may write "Noxio" instead of "Ноксио". Videos made straight from a script get
   `brandGlossaryId: "ac0669fd98184eff8a42718205296550"` (glossary "Noxio", PL respellings for all languages + RU ones).

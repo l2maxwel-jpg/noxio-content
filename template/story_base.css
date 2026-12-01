@@ -30,7 +30,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:23px;padding:5px 14px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}
 .pill .ph{width:24px;height:24px}
 #caps{position:absolute;left:0;right:0;top:0;height:0;z-index:7}
-.sub{position:absolute;left:500px;top:1290px;max-width:850px;width:max-content;text-align:center;opacity:0}
+.sub{position:absolute;left:540px;top:1290px;max-width:800px;width:max-content;text-align:center;opacity:0}
 /* marker: white caps, key words on an emerald marker box */
 .sub.marker{font-weight:900;font-size:52px;line-height:1.28;letter-spacing:-.01em;text-transform:uppercase;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 22px rgba(0,0,0,.75)}
 .sub.marker .k{background:var(--em);color:#fff;padding:0 12px;border-radius:12px;text-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}

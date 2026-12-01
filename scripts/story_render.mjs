@@ -96,6 +96,20 @@ const report = () => page.evaluate(() => {
         o.push(`${name} COVERS KAJA'S HEAD (head T${Math.round(h.top)} B${Math.round(h.bottom)} L${Math.round(h.left)} R${Math.round(h.right)})`);
     }
   });
+  // voice subtitles: centred on the frame and below every graphic card (Maxim, 2026-12-01)
+  const seen = el => { let v = el, op = 1; while (v && v !== document.body) { op *= parseFloat(getComputedStyle(v).opacity); if (getComputedStyle(v).visibility === 'hidden') op = 0; v = v.parentElement; } return op > .5; };
+  document.querySelectorAll('.sub').forEach(sb => {
+    if (!seen(sb)) return;
+    const r = sb.getBoundingClientRect(), c = (r.left + r.right) / 2;
+    if (Math.abs(c - 540) > 8) o.push(`SUBTITLE NOT CENTRED (centre ${Math.round(c)}) "${sb.textContent.trim().slice(0, 26)}"`);
+    const ui = document.querySelector('#ui');
+    if (ui) ui.querySelectorAll(':scope > *').forEach(g => {
+      if (!seen(g)) return;
+      const q = g.getBoundingClientRect();
+      if (q.width && q.left < r.right && q.right > r.left && q.bottom > r.top - 10)
+        o.push(`SUBTITLE NOT BELOW GRAPHICS: #${g.id || g.className} B${Math.round(q.bottom)} vs subtitle T${Math.round(r.top)}`);
+    });
+  });
   return o;
 });
 
