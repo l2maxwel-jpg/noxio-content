@@ -15,6 +15,7 @@
       `<div id="tk">${K.items.map(k => `<span>${ic('check-circle')}${k[0]}</span>`).join('')}</div>` +
       `<div id="qq" class="card"><div class="h">${Q.q}</div><div class="o">${Q.opts.map(o => `<span>${o}</span>`).join('')}</div></div>`;
     subsLayout('bullet');
+    if (D.hide3d) $$('#hk,#wh').forEach(e => { e.style.visibility = 'hidden'; });  // a Blender insert replaces them (s22b)
   }, tl => {
     const H = D.hook, M = D.manual, Wh = D.wh, C = D.cm, K = D.chips, Q = D.ask;
     gsap.set(['#hk', '#hk .av', '#mn .th', '#mn .rs', '#wh', '#wh .av3', '#wh .mn1', '#cs .c', '#cs .bg', '#cs .bt', '#tk span', '#qq', '#qq .o span'], { opacity: 0 });

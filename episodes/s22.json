@@ -363,7 +363,12 @@
     "#noxio"
   ],
   "post": {
-    "video": "build/story/s22/s22.mp4",
+    "video": "build/story/s22b/s22b.mp4",
     "cover": "build/story/s22/s22_cover.jpg"
+  },
+  "b3d": {
+    "script": "scripts/b3d_s22.py",
+    "textures": "build/story/s22/b3d/spec.json",
+    "variant": "s22b"
   }
 }

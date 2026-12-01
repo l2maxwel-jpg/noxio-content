@@ -312,6 +312,13 @@ Topic plan: the Docs artifact «Сторис Noxio: от новичка до п�
   s22 RU warehouse (layout 22: stock chip, counting in the head, warehouse card, −1 deduction, reserve, bot replies,
   `bullet`); s23 PL sale posts (layout 23: sticky notes dragged into buyer columns, `caps`); s24 PL hangers (layout 24:
   one paper tag, manual road with a walking dot, list + Messenger notifications, `ribbon`). PL ones publish from 7.12/11.12.
+- **Blender 3D inserts** (Maxim liked the s20 pilot, 2026-12-01): `pip install --break-system-packages bpy` (Cycles on CPU;
+  EEVEE is too slow here). A scene script `scripts/b3d_sNN.py` (`from b3d_lib import *`, builds objects, `pose(t)`, `run(pose)`)
+  renders 940×450 RGBA PNGs for the region x 60–1000, y 850–1300 (below the chin, above the subtitles); textures with our
+  cards and Cyrillic text come from `node scripts/b3d_textures.mjs spec.json texdir` (Blender's font has no Cyrillic). The
+  template hides the HTML cards it replaces when `data.hide3d` is set; render the variant `sNNb` (copy of the episode with
+  `id: sNNb`, `hide3d: true`), overlay the PNG sequence with ffmpeg at 60:850, then `story_finish.sh sNNb`. Exits shrink in
+  place (`shrink_all`), never fly out of the region (its edge cuts them). ~2–4 s per frame. Done: s20b, s22b, s24b.
 - **Pronunciation** (2026-11-21): the TTS call takes `pronunciationDictionary` from `assets/pronunciation.json` (the
   episode's language), so scripts may write "Noxio" instead of "Ноксио". Videos made straight from a script get
   `brandGlossaryId: "ac0669fd98184eff8a42718205296550"` (glossary "Noxio", PL respellings for all languages + RU ones).

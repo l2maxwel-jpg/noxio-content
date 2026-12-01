@@ -316,7 +316,12 @@
     "#noxio"
   ],
   "post": {
-    "video": "build/story/s20/s20.mp4",
+    "video": "build/story/s20b/s20b.mp4",
     "cover": "build/story/s20/s20_cover.jpg"
+  },
+  "b3d": {
+    "script": "scripts/b3d_s20.py",
+    "textures": "build/story/s20/b3d/spec.json",
+    "variant": "s20b"
   }
 }

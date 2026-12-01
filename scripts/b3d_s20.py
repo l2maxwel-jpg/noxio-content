@@ -194,11 +194,11 @@ def pose(t):
     P1 = t < 11.95
     if P1:
         set_cam(lerp(-7, 6, sine_io(clamp(t / 11.5))), 2.0)
-        out = prog(t, 11.45, 0.45, cubic_in)
+        out = prog(t, 11.45, 0.35, cubic_in)
         # phone
         k = prog(t, 0.25, 0.55, back_out)
         fl = 0.05 * math.sin(t * 1.6)
-        place(phone, (lerp(-2.6, -3.75, k), -0.2, lerp(-1.4, 0.55, k) + fl + out * 4.5), (-6, 0, lerp(55, 22, k)), lerp(0.55, 1, k) * (1 - 0.3 * out))
+        place(phone, (lerp(-2.6, -3.75, k), -0.2, lerp(-1.4, 0.55, k) + fl), (-6, 0, lerp(55, 22, k)), lerp(0.55, 1, k) * (1 - out))
         if t < 0.25: show(phone, False)
         # comment cards
         for i, o in enumerate(chips):
@@ -221,8 +221,7 @@ def pose(t):
             rp = 7.35 + i * 0.27
             pulse = math.sin(math.pi * clamp((t - rp) / 0.3)) if rp <= t <= rp + 0.3 else 0
             s *= 1 + 0.1 * pulse
-            x += 0.0; z += out * (4.5 + 0.3 * i)
-            place(o, (x, y - 0.25 * pulse, z), rot, s * (1 - 0.35 * out) if vis else 0)
+            place(o, (x, y - 0.25 * pulse, z), rot, s * (1 - out) if vis else 0)
         # magnifier sweeping over the cards in order
         if 7.1 <= t < 10.3:
             u = clamp((t - 7.35) / (8 * 0.27 + 0.15)) * 8
@@ -239,7 +238,7 @@ def pose(t):
     # ---------- phase 2: bags ----------
     show(phone, False); show(mag, False)
     set_cam(lerp(6, -4, sine_io(clamp((t - 11.9) / 7.2))), 8.0, 20.0, 0.25)
-    gone = prog(t, 19.05, 0.4, cubic_in)
+    gone = prog(t, 18.8, 0.3, cubic_in)
     for i, g in enumerate(bags):
         t0 = 11.8 + 0.15 * i; k = prog(t, t0, 0.7, bounce_out)
         z = lerp(4.5, -1.45, k)
@@ -251,9 +250,9 @@ def pose(t):
                 if ta <= t <= ta + 0.35: sq = math.sin(math.pi * (t - ta) / 0.35)
         hop = math.sin(math.pi * clamp((t - (18.46 + 0.1 * i)) / 0.4)) if t >= 18.46 + 0.1 * i else 0
         lab = math.sin(math.pi * clamp((t - (14.39 + 0.2 * i)) / 0.35)) if t >= 14.39 + 0.2 * i else 0
-        z += 0.3 * hop + 0.15 * lab - gone * 5
+        z += 0.3 * hop + 0.15 * lab
         sx = 1 + 0.08 * sq; sz = 1 - 0.1 * sq
-        place(g, (BX[i], 0, z), (0, 0, 4 * math.sin(t * 1.3 + i) - 6 * (i - 1)), (sx, 1.0, sz) if t >= t0 else 0)
+        place(g, (BX[i], 0, z), (0, 0, 4 * math.sin(t * 1.3 + i) - 6 * (i - 1)), (sx * (1 - gone), 1.0 - gone, sz * (1 - gone)) if t >= t0 and gone < 0.99 else 0)
         # label and check badge (children: scale relative to the bag)
         kl = prog(t, 14.39 + 0.2 * i, 0.35, back_out)
         labels[i].scale = (kl, kl, kl); labels[i].hide_render = kl < 0.01 or t < t0
@@ -275,9 +274,9 @@ def pose(t):
     c2 = chips[2]
     if 16.1 <= t:
         k = prog(t, 16.1, 0.4, back_out); wob = math.sin(math.pi * clamp((t - 16.8) / 0.4)) if t >= 16.8 else 0
-        place(c2, (-1.55, -0.9, 1.6 + gone * 5), (0, 6 * wob, 0), 0.8 * k)
+        place(c2, (-1.55, -0.9, 1.6), (0, 6 * wob, 0), 0.8 * k * (1 - gone))
         kr = prog(t, 16.8, 0.35, lambda q: back_out(q, 2.4))
-        place(rev, (2.1, -0.9, 1.6 + gone * 5), (0, -3, 0), kr)
+        place(rev, (2.1, -0.9, 1.6), (0, -3, 0), kr * (1 - gone))
     else:
         show(rev, False)
 

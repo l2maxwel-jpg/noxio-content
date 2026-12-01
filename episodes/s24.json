@@ -172,7 +172,8 @@
       "page": [
         "strona podłączona",
         26.09
-      ]
+      ],
+      "first": 21.0
     },
     "outc": {
       "from": 26.84,
@@ -387,7 +388,12 @@
     "#noxio"
   ],
   "post": {
-    "video": "build/story/s24/s24.mp4",
+    "video": "build/story/s24b/s24b.mp4",
     "cover": "build/story/s24/s24_cover.jpg"
+  },
+  "b3d": {
+    "script": "scripts/b3d_s24.py",
+    "textures": "build/story/s24/b3d/spec.json",
+    "variant": "s24b"
   }
 }

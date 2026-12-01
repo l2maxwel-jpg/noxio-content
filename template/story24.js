@@ -15,6 +15,7 @@
       `<div id="oc">${O.items.map((o, i) => `<span class="${i ? '' : 'a'}">${ic(o[1])}${o[0]}</span>`).join('')}</div>` +
       `<div id="qq" class="card"><div class="h">${ic('chat-teardrop-dots')}${Q.q}</div></div>`;
     subsLayout('ribbon');
+    if (D.hide3d) $$('#tg .str,#rd').forEach(e => { e.style.visibility = 'hidden'; });  // a Blender insert replaces them (s24b)
   }, tl => {
     const T = D.tag, R = D.road, L = D.list, N = D.notes, O = D.outc, Q = D.ask;
     gsap.set(['#tg', '#tg .m', '#rd', '#ls', '#ls .r', '#bk', '#nf .n', '#nf .pg', '#oc span', '#qq'], { opacity: 0 });
@@ -35,7 +36,7 @@
     tl.fromTo('#bk', { opacity: 0, scale: 2, rotation: -20 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.3, ease: 'back.out(1.6)', immediateRender: false }, L.nc[1]);
     // Messenger notifications to all
     out(tl, ['#ls', '#bk'], N.from, { y: -30 });
-    $$('#nf .n').forEach((el, i) => tl.fromTo(el, { opacity: 0, y: -50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(1.8)', immediateRender: false }, N.all + i * 0.1));
+    $$('#nf .n').forEach((el, i) => tl.fromTo(el, { opacity: 0, y: -50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(1.8)', immediateRender: false }, i ? N.all + (i - 1) * 0.12 : N.first));
     flash(tl, N.all + 0.05, 0.15);
     inn(tl, '#nf .pg', { x: -20 }, N.page[1], 0.25, 'power3.out');
     // outcomes
