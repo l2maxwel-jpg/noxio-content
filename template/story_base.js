@@ -45,7 +45,7 @@ window.SB = (() => {
       const el = $$('.sub')[k], a = W[c.words[0]][1], last = W[c.words[c.words.length - 1]];
       const nx = window.PHR[k + 1], off = nx ? Math.min(W[nx.words[0]][1] - 0.02, last[2] + 0.5) : Math.min(EP.end - 0.02, last[2] + 0.6);
       gsap.set(el, { xPercent: -50, opacity: 0 });
-      tl.fromTo(el, from, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: 'back.out(1.6)', immediateRender: false }, Math.max(0, a - 0.04));
+      tl.fromTo(el, from, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.14, ease: 'back.out(1.6)', immediateRender: false }, Math.max(0, a - 0.04));
       tl.set(el, { opacity: 0 }, off);
     });
   }
