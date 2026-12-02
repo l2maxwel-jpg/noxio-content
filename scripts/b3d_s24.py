@@ -77,7 +77,7 @@ def pose(t):
     # road
     if t >= R['from'] - 0.05:
         kr = prog(t, R['from'], 0.45, back_out)
-        place(road, (0, 0, lerp(-2.5, -0.1, kr) + up), (0, 0, 0), kr * so)
+        place(road, (0, 0, lerp(-2.5, 0.2, kr) + up), (0, 0, 0), kr * so)
         reached = [t >= n[1] for n in R['nodes']]
         for i in range(4):
             caps[i].hide_render = not reached[i] or kr < 0.01
@@ -91,6 +91,6 @@ def pose(t):
                 x = lerp(NX[i - 1], NX[i], sine_io(q))
                 if q < 1: hop = abs(math.sin(q * math.pi * 3)) * 0.35
         kp = prog(t, R['nodes'][0][1] - 0.2, 0.35, back_out)
-        place(parcel, (x + 0.0, -0.05, -1.08 + hop + up + lerp(1.5, 0, kp)), (0, -10 * hop, 0), kp * so)
+        place(parcel, (x + 0.0, -0.05, -0.78 + hop + up + lerp(1.5, 0, kp)), (0, -10 * hop, 0), kp * so)
 
 run(pose)
